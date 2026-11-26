@@ -55,6 +55,10 @@ docker run --rm --gpus all ghcr.io/sdu-leaner-shadowysky/docker_mirror_of_mine-i
 - 出现 `llvmpipe` = 仍走 CPU（检查 `--gpus all` / toolkit / 容器内 `nvidia-smi`）
 - VirtualGL 的 `-d egl` 为默认路径；个别 NVIDIA 环境若 EGL 失败，脚本会仍以 CPU 完成渲染（保底）
 
+> **Windows + Git Bash 用户注意**：在 Git Bash 里执行 `docker run` 时，容器内路径（如 `/work/proj`）会被 MSYS 自动改写成本机路径。请加前缀 `MSYS_NO_PATHCONV=1`，例如：
+> `MSYS_NO_PATHCONV=1 docker run --rm -v "D:/proj:/work/proj" ... mi-still "/work/proj/项目.miproject" /work/out`
+> （PowerShell / CMD / Linux/macOS 无此问题）
+
 ### 4) 通过 SSH 进入容器（可选）
 
 ```bash
