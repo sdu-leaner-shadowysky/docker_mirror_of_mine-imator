@@ -8,10 +8,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     NVIDIA_VISIBLE_DEVICES=all \
     NVIDIA_DRIVER_CAPABILITIES=all
 
-# 1) 基础运行栈(阿里云源,本地与 GitHub Runner 均可访问)
-RUN sed -i 's|http://archive.ubuntu.com/ubuntu|https://mirrors.aliyun.com/ubuntu|g; \
-            s|http://security.ubuntu.com/ubuntu|https://mirrors.aliyun.com/ubuntu|g' \
-        /etc/apt/sources.list.d/ubuntu.sources \
+# 1) 基础运行栈(阿里云源 HTTP,无 CA 依赖,本地与 GitHub Runner 均可访问)
+RUN sed -i 's#http://archive.ubuntu.com/ubuntu#http://mirrors.aliyun.com/ubuntu#g; s#http://security.ubuntu.com/ubuntu#http://mirrors.aliyun.com/ubuntu#g' /etc/apt/sources.list.d/ubuntu.sources \
  && apt-get update \
  && apt-get install -y --no-install-recommends \
       xvfb openbox xdotool ffmpeg strace mesa-utils \
